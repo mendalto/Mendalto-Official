@@ -5,6 +5,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Mark } from "@/components/thread/Mark";
 import { founder, site } from "@/content/site";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 /** Meet the founder: a short, human close before the footer. */
 export function Founder() {
   return (
@@ -19,7 +21,13 @@ export function Founder() {
           {/* Photo, or a placeholder circle with the Rising Thread until one is added */}
           <div className="relative size-32 shrink-0 overflow-hidden rounded-full bg-paper-200 ring-1 ring-ink/10 sm:size-40">
             {founder.photo ? (
-              <Image src={founder.photo} alt={founder.photoAlt} fill sizes="160px" className="object-cover object-[50%_20%]" />
+              <Image
+                src={`${basePath}${founder.photo}`}
+                alt={founder.photoAlt}
+                fill
+                sizes="160px"
+                className="object-cover object-[50%_20%]"
+              />
             ) : (
               <div className="grid size-full place-items-center" role="img" aria-label="Photo coming soon">
                 <Mark className="w-1/2" />
