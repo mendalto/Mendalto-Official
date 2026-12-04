@@ -10,6 +10,8 @@ const FILES = {
   light: { tag: "/brand/mendalto-logo-for-light-bg.svg", plain: "/brand/mendalto-logo-for-light-bg-no-tagline.svg" },
 } as const;
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export function Logo({
   tone,
   tagline = false,
@@ -29,7 +31,7 @@ export function Logo({
   const width = size === "lg" ? 240 : 150;
   return (
     <Image
-      src={FILES[tone][tagline ? "tag" : "plain"]}
+      src={`${basePath}${FILES[tone][tagline ? "tag" : "plain"]}`}
       alt="mendalto"
       width={width}
       height={Math.round((width * h) / 660)}
