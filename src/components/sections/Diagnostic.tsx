@@ -147,7 +147,7 @@ function Match({ answers, onRestart }: { answers: Answer[]; onRestart: () => voi
       initial={{ opacity: 0, scale: 0.97 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.6, ease: EASE }}
-      className="relative flex h-full flex-col overflow-hidden rounded-[24px] bg-paper p-7 text-ink sm:p-9"
+      className="relative flex min-h-[25rem] flex-col overflow-hidden rounded-[24px] bg-paper p-7 text-ink sm:min-h-[26rem] sm:p-9"
       role="status"
       aria-live="polite"
     >
@@ -198,7 +198,7 @@ function Match({ answers, onRestart }: { answers: Answer[]; onRestart: () => voi
         </ul>
       )}
 
-      <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row sm:items-center">
+      <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row sm:items-center">
         <a
           href="#contact"
           data-cursor="primary"
@@ -336,7 +336,9 @@ export function Diagnostic() {
                 decide(false);
               }
             }}
-            className="relative mx-auto h-[25rem] w-full max-w-[30rem] rounded-[24px] outline-offset-4 sm:h-[26rem]"
+            className={`relative mx-auto w-full max-w-[30rem] rounded-[24px] outline-offset-4 ${
+              done ? "min-h-[25rem] sm:min-h-[26rem]" : "h-[25rem] sm:h-[26rem]"
+            }`}
           >
             {done ? (
               <Match answers={answers} onRestart={restart} />
@@ -401,4 +403,4 @@ export function Diagnostic() {
       </div>
     </section>
   );
-}
+                                            }
